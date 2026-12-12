@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
+<title>Alexa - Asistentul meu AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101522;
+ color:white;
+}
+header{
+ padding:20px;
+ background:#1b2335;
+ display:flex;
+ align-items:center;
+ gap:14px;
+}
+.logo{
+ width:48px;
+ height:48px;
+ border-radius:50%;
+ background:linear-gradient(135deg,#d78bff,#657cff);
+ display:grid;
+ place-items:center;
+ font-size:28px;
+}
+header h1{margin:0;font-size:24px}
+header small{color:#b9c4dc}
+main{max-width:600px;margin:auto;padding:18px}
+.card{
+ background:#1b2335;
+ border:1px solid #35415b;
+ border-radius:18px;
+ padding:20px;
+ margin-bottom:18px;
+}
+.center{text-align:center}
+.avatar{
+ width:145px;
+ height:145px;
+ margin:15px auto;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ font-size:75px;
+ background:linear-gradient(135deg,#d78bff,#536cff);
+ box-shadow:0 0 35px #7766ff66;
+}
+h2{font-size:23px}
+p{color:#c1cbe0;line-height:1.5}
+input,select,button{
+ width:100%;
+ padding:14px;
+ margin-top:10px;
+ border-radius:12px;
+ border:1px solid #46516c;
+ background:#111827;
+ color:white;
+ font-size:16px;
+}
+button{
+ background:#7865ee;
+ border:0;
+ font-weight:bold;
+ cursor:pointer;
+}
+button.secondary{background:#35415b}
+#messages{
+ min-height:120px;
+ max-height:300px;
+ overflow:auto;
+}
+.message{
+ padding:13px;
+ margin:10px 0;
+ border-radius:14px;
+ background:#303b54;
+ line-height:1.5;
+}
+.user{background:#5145a9;text-align:right}
+.note{font-size:13px;color:#aab6ce}
+footer{text-align:center;color:#8e9ab2;padding:20px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">✦</div>
+ <div>
+  <h1>ALEXA</h1>
+  <small>Asistentul tău personal AI</small>
+ </div>
+</header>
+
+<main>
+
+<section class="card center">
+ <div class="avatar" id="avatar">👩🏻</div>
+ <h2 id="avatarName">Alexa</h2>
+ <p>Bun venit! Sunt aici să vorbim și să te ajut.</p>
+
+ <label for="avatarChoice">Alege avatarul:</label>
+ <select id="avatarChoice" onchange="changeAvatar()">
+  <option value="👩🏻">Alexa feminin</option>
+  <option value="👨🏻">Alex masculin</option>
+  <option value="🤖">Avatar SF</option>
+ </select>
+</section>
+
+<section class="card">
+ <h2>Conversația noastră</h2>
+
+ <div id="messages">
+  <div class="message">
+   Bună! Eu sunt Alexa. Mă bucur să te cunosc! ❤️
+  </div>
+ </div>
+
+ <input id="question" placeholder="Scrie-mi un mesaj...">
+
+ <button onclick="sendMessage()">Trimite mesajul</button>
+ <button class="secondary" onclick="clearChat()">Șterge conversația</button>
+</section>
+
+<section class="card">
+ <h2>Memoria Alexei</h2>
+ <p>Poți salva o notiță pe acest telefon.</p>
+
+ <input id="memory" placeholder="Ce vrei să țin minte?">
+
+ <button onclick="saveMemory()">Salvează în memorie</button>
+
+ <p id="memoryStatus" class="note"></p>
+</section>
+
+<section class="card center">
+ <h2>Vocea Alexei</h2>
+ <p>Vocea naturală în limba română va fi conectată într-o etapă viitoare.</p>
+ <button class="secondary" disabled>
+  Voce AI - în dezvoltare
+ </button>
+</section>
+
+</main>
+
+<footer>
+ Alexa AI - Prima versiune demonstrativă
+</footer>
+
+<script>
+function changeAvatar(){
+ const choice=document.getElementById("avatarChoice");
+ document.getElementById("avatar").textContent=choice.value;
+
+ const names=["Alexa","Alex","Alexa SF"];
+ document.getElementById("avatarName").textContent=
+ names[choice.selectedIndex];
+}
+
+function sendMessage(){
+ const input=document.getElementById("question");
+ const text=input.value.trim();
+
+ if(!text)return;
+
+ const messages=document.getElementById("messages");
+
+ const user=document.createElement("div");
+ user.className="message user";
+ user.textContent=text;
+ messages.appendChild(user);
+
+ const reply=document.createElement("div");
+ reply.className="message";
+ reply.textContent=
+ "Am primit mesajul tău! Conectarea la inteligența artificială va fi activată într-o etapă viitoare.";
+
+ messages.appendChild(reply);
+ input.value="";
+ messages.scrollTop=messages.scrollHeight;
+}
+
+function clearChat(){
+ document.getElementById("messages").innerHTML="";
+}
+
+function saveMemory(){
+ const value=document.getElementById("memory").value.trim();
+
+ if(!value)return;
+
+ localStorage.setItem("alexa_memory",value);
+
+ document.getElementById("memoryStatus").textContent=
+ "Notița a fost salvată pe acest telefon.";
+}
+
+document.getElementById("memory").value=
+ localStorage.getItem("alexa_memory")||"";
+</script>
+
+</body>
+</html>
